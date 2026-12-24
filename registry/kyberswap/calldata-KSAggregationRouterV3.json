@@ -1,0 +1,87 @@
+{
+  "$schema": "../../specs/erc7730-v2.schema.json",
+  "context": {
+    "$id": "KSAggregationRouterV3",
+    "contract": {
+      "deployments": [
+        { "chainId": 1, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 56, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 42161, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 137, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 10, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 43114, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 8453, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 59144, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 146, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 80094, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 2020, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 130, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 999, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 9745, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 42793, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 143, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 4326, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 4153, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 252, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 4663, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 5042, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 99901, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "KyberSwap",
+    "info": { "url": "https://kyberswap.com/" },
+    "constants": { "addressAsEth": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE" },
+    "contractName": "KSAggregationRouterV3"
+  },
+  "display": {
+    "formats": {
+      "swap((address[] inputTokens, uint256[] inputAmounts, (bytes permitData, address[] feeRecipients, uint256[] fees, address[] targets, uint256[] amounts)[] inputData, address[] outputTokens, (uint256 minAmount, address[] feeRecipients, uint256[] fees)[] outputData, bytes permit2Data, address executor, bytes executorData, address recipient, uint256 deadline, bytes clientData) params)": {
+        "$id": "swap",
+        "intent": "Swap",
+        "fields": [
+          {
+            "path": "params.inputAmounts.[]",
+            "label": "Amount to Send",
+            "format": "tokenAmount",
+            "params": { "tokenPath": "params.inputTokens.[]", "nativeCurrencyAddress": "$.metadata.constants.addressAsEth" },
+            "visible": "always"
+          },
+          {
+            "path": "params.outputData.[].minAmount",
+            "label": "Minimum to Receive",
+            "format": "tokenAmount",
+            "params": { "tokenPath": "params.outputTokens.[]", "nativeCurrencyAddress": "$.metadata.constants.addressAsEth" },
+            "visible": "always"
+          },
+          {
+            "path": "params.recipient",
+            "label": "Beneficiary",
+            "format": "addressName",
+            "params": { "types": ["eoa", "wallet", "contract"], "sources": ["local", "ens"] },
+            "visible": "always"
+          },
+          {
+            "path": "params.deadline",
+            "label": "Expires",
+            "format": "date",
+            "params": { "encoding": "timestamp" },
+            "visible": "always"
+          },
+          { "label": "Input Permit Data", "path": "params.inputData.[].permitData", "visible": "never" },
+          { "label": "Input Fee Receivers", "path": "params.inputData.[].feeRecipients.[]", "visible": "never" },
+          { "label": "Input Fees", "path": "params.inputData.[].fees.[]", "visible": "never" },
+          { "label": "Input Targets", "path": "params.inputData.[].targets.[]", "visible": "never" },
+          { "label": "Input Target Amounts", "path": "params.inputData.[].amounts.[]", "visible": "never" },
+          { "label": "Output Fee Receivers", "path": "params.outputData.[].feeRecipients.[]", "visible": "never" },
+          { "label": "Output Fees", "path": "params.outputData.[].fees.[]", "visible": "never" },
+          { "label": "Permit2 Data", "path": "params.permit2Data", "visible": "never" },
+          { "label": "Executor", "path": "params.executor", "visible": "never" },
+          { "label": "Executor Data", "path": "params.executorData", "visible": "never" },
+          { "label": "Client Data", "path": "params.clientData", "visible": "never" }
+        ]
+      }
+    }
+  }
+}
