@@ -1,12 +1,12 @@
 {
   "$schema": "../../specs/erc7730-v2.schema.json",
-  "includes": "../../ercs/calldata-erc4626-vaults.json",
+  "includes": "../../ercs/calldata-erc4626-erc20-vaults.json",
   "metadata": {
     "owner": "Gauntlet",
     "info": { "url": "https://www.gauntlet.xyz/" },
     "constants": {
       "underlyingToken": "0xd9D920AA40f578ab794426F5C90F6C731D159DEf",
-      "underlyingTicker": "SolvBTC.BBN",
+      "underlyingTicker": "xSolvBTC",
       "vaultTicker": "msolvbtcbbn"
     }
   },

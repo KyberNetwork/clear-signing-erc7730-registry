@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-gauntlet-sbMorphotBTC.json",
+  "dataProvider": {
+    "tokens": {
+      "0x18084fbA666a33d37592fA2633fD49a74DD93a88": { "decimals": 18, "name": "tBTC v2", "symbol": "tBTC" },
+      "0x059Fc6723b9bF77DbF4283C8d7C90eA8Af44EF10": { "symbol": "sbMorphotBTC", "decimals": 18, "name": "SwissBorg tBTC" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Withdraw - chain 1",
+      "rawTx": "0x02f88c0155830186a084135c78c7830440a494059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b864b460af940000000000000000000000000000000000000000000000000001c6bf52634000000000000000000000000000bb6cacfcea26e45d0ac8019e1eb606440736b53e000000000000000000000000bb6cacfcea26e45d0ac8019e1eb606440736b53ec0",
+      "txHash": "0x11aea34d6e8f3add9fa025840a0cdb02d5ad68ddb6ff39d5d92082676951d082",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "0.0005 tBTC" },
+          { "label": "To", "value": "0xBb6CaCfCeA26e45D0ac8019e1Eb606440736b53e" },
+          { "label": "Owner", "value": "0xBb6CaCfCeA26e45D0ac8019e1Eb606440736b53e" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Amount", "value": "12.5 sbMorphotBTC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 sbMorphotBTC" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Amount", "value": "12.5 sbMorphotBTC" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "deposit (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b8446e553f65000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Deposit asset", "value": "12.5 tBTC" },
+          { "label": "Share ticker", "value": "sbMorphotBTC" },
+          { "label": "Send shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b84494bf804d000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Deposit asset", "value": "tBTC" },
+          { "label": "Minted shares", "value": "12.5 sbMorphotBTC" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "redeem (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094059fc6723b9bf77dbf4283c8d7c90ea8af44ef1080b864ba087652000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "Gauntlet",
+        "fields": [
+          { "label": "Shares to redeem", "value": "12.5 sbMorphotBTC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}

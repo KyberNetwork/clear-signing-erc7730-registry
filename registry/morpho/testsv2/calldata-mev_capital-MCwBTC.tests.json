@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-mev_capital-MCwBTC.json",
+  "dataProvider": {
+    "tokens": {
+      "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599": { "decimals": 8, "name": "Wrapped BTC", "symbol": "WBTC" },
+      "0x1c530D6de70c05A81bF1670157b9d928e9699089": { "symbol": "MCwBTC", "decimals": 18, "name": "MEV Capital WBTC" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Withdraw - chain 1",
+      "rawTx": "0x02f88c014e8359e9c5843c4c5f45831b9e50941c530d6de70c05a81bf1670157b9d928e969908980b864b460af94000000000000000000000000000000000000000000000000000000000000da39000000000000000000000000e3137ad66f739c0e6df4753e4a6a9665bc50ae9f000000000000000000000000e3137ad66f739c0e6df4753e4a6a9665bc50ae9fc0",
+      "txHash": "0x70e6ef32b70f9dad762aecdff7f1d564eb04c16655a69f308c9e42654ead5164",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "0.00055865 WBTC" },
+          { "label": "To", "value": "0xE3137aD66F739c0e6dF4753E4a6a9665bC50Ae9f" },
+          { "label": "Owner", "value": "0xE3137aD66F739c0e6dF4753E4a6a9665bC50Ae9f" }
+        ]
+      }
+    },
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f88f0182022c8401f89bb0844d3f640083056bb5941c530d6de70c05a81bf1670157b9d928e969908980b864ba087652000000000000000000000000000000000000000000000000000019c7761152e5000000000000000000000000e3137ad66f739c0e6df4753e4a6a9665bc50ae9f000000000000000000000000e3137ad66f739c0e6df4753e4a6a9665bc50ae9fc0",
+      "txHash": "0xdc35d22a1e82f8cf8220e4f7172cd111fe67d5a224590b6f273917261669b9cf",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Shares to redeem", "value": "0.000028344470033125 MCwBTC" },
+          { "label": "To", "value": "0xE3137aD66F739c0e6dF4753E4a6a9665bC50Ae9f" },
+          { "label": "Owner", "value": "0xE3137aD66F739c0e6dF4753E4a6a9665bC50Ae9f" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240941c530d6de70c05a81bf1670157b9d928e969908980b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Amount", "value": "12.5 MCwBTC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240941c530d6de70c05a81bf1670157b9d928e969908980b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 MCwBTC" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f4240941c530d6de70c05a81bf1670157b9d928e969908980b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Amount", "value": "12.5 MCwBTC" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "deposit (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240941c530d6de70c05a81bf1670157b9d928e969908980b8446e553f65000000000000000000000000000000000000000000000000000000004a817c80000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Deposit asset", "value": "12.5 WBTC" },
+          { "label": "Share ticker", "value": "MCwBTC" },
+          { "label": "Send shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240941c530d6de70c05a81bf1670157b9d928e969908980b84494bf804d000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Deposit asset", "value": "WBTC" },
+          { "label": "Minted shares", "value": "12.5 MCwBTC" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    }
+  ]
+}

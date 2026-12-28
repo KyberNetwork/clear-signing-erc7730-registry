@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-b_protocol-reUSDC.json",
+  "dataProvider": {
+    "tokens": {
+      "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": { "decimals": 6, "name": "USD Coin", "symbol": "USDC" },
+      "0x0F359FD18BDa75e9c49bC027E7da59a4b01BF32a": { "symbol": "reUSDC", "decimals": 18, "name": "Relend USDC" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Mint - chain 1",
+      "rawTx": "0xf86b82029d84025275d58316e360940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b84494bf804d000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000000000000000000001018080",
+      "txHash": "0xf97c0e344a4f62e5dafeb2f70e9d65b9655c95c261d93944cd5cce5bf10d68b3",
+      "expected": {
+        "intent": "Mint",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Deposit asset", "value": "USDC" },
+          { "label": "Minted shares", "value": "0.000000001 reUSDC" },
+          { "label": "Mint shares to", "value": "0x0000000000000000000000000000000000000001" }
+        ]
+      }
+    },
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f88d013c847735940084888ec3388329908e940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b864ba08765200000000000000000000000000000000000000000000040629730d501e9955a50000000000000000000000001fc0ad1335de20be79621556e74479398d0ffdc70000000000000000000000001fc0ad1335de20be79621556e74479398d0ffdc7c0",
+      "txHash": "0xa2acf4597c37717ddf34cd78280724ac88ed95c07202b58c6d9c02878a30b951",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Shares to redeem", "value": "19003.133141536476845477 reUSDC" },
+          { "label": "To", "value": "0x1fc0aD1335DE20bE79621556e74479398D0FFdC7" },
+          { "label": "Owner", "value": "0x1fc0aD1335DE20bE79621556e74479398D0FFdC7" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Amount", "value": "12.5 reUSDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 reUSDC" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f4240940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Amount", "value": "12.5 reUSDC" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "deposit (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b8446e553f650000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Deposit asset", "value": "12.5 USDC" },
+          { "label": "Share ticker", "value": "reUSDC" },
+          { "label": "Send shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "withdraw (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f4240940f359fd18bda75e9c49bc027e7da59a4b01bf32a80b864b460af940000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "B.Protocol",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "12.5 USDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}
