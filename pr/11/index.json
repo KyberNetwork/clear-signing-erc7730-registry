@@ -1,0 +1,36 @@
+{
+  "indexVersion": 1,
+  "pr": 11,
+  "updatedAt": "2026-12-31T09:07:02.621Z",
+  "runs": [
+    {
+      "runId": 52936438346,
+      "runUrl": "https://github.com/KyberNetwork/clear-signing-erc7730-registry/actions/runs/52936438346",
+      "headSha": "5b5413c9153083afc67084ea42f132d03ba28216",
+      "startedAt": "2026-12-31T09:05:02Z",
+      "completedAt": "2026-12-31T09:06:40Z",
+      "generatedAt": "2026-12-31T09:07:02.354Z",
+      "schemaVersion": 1,
+      "summary": {
+        "descriptors": 3,
+        "missingTests": 0,
+        "cases": 9,
+        "byStatus": {
+          "rust-clear-signing": {
+            "pass": 9,
+            "fail": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "sourcify-ts-clear-signing": {
+            "pass": 9,
+            "fail": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        },
+        "disagreements": 0
+      }
+    }
+  ]
+}
