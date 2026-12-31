@@ -20,7 +20,12 @@
         { "chainId": 42793, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
         { "chainId": 143, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
         { "chainId": 4326, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
-        { "chainId": 4153, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" }
+        { "chainId": 4153, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
+        { "chainId": 4663, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
+        { "chainId": 5042, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
+        { "chainId": 57073, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" },
+        { "chainId": 99901, "address": "0x2C1cd24649c30a3048BD0D58802E601f858e835a" },
+        { "chainId": 252, "address": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C" }
       ],
       "domain": { "name": "Kyber DSLO Protocol", "version": "1" }
     }

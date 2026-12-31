@@ -21,7 +21,12 @@
         { "chainId": 42793, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
         { "chainId": 143, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
         { "chainId": 4326, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
-        { "chainId": 4153, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" }
+        { "chainId": 4153, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
+        { "chainId": 252, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
+        { "chainId": 4663, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
+        { "chainId": 57073, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
+        { "chainId": 5042, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" },
+        { "chainId": 99901, "address": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5" }
       ]
     }
   },
