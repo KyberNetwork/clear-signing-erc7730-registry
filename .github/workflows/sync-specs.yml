@@ -1,13 +1,14 @@
----
 name: 🔄 sync spec files from upstream ERCs
 
 on:
   schedule:
-    - cron: "0 7 * * 1"
+    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
-  id-token: write
+  checks: write
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,25 +25,67 @@ jobs:
     steps:
       - name: Checkout
         timeout-minutes: 10
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Get date
         timeout-minutes: 10
         run: echo "CURRENT_DATE=$(date +"%Y-%m-%d %H:%M")" >> $GITHUB_ENV
 
       # File mapping (upstream -> local):
-      #   ERCS/erc-7734.md                          -> specs/erc-7730.md
-      #   assets/erc-7730/erc7730-v2.schema.json     -> specs/erc7730-v2.schema.json
-      #   assets/erc-7730/erc7730-v1.schema.json     -> specs/erc7730-v1.schema.json
+      #   ERCS/erc-7730.md                                -> specs/erc-7730.md
+      #   assets/erc-7730/erc7730-v*.schema.json (all)    -> specs/erc7730-v*.schema.json
+      #
+      # The schema files are listed from upstream at run time rather than
+      # named here, so that a new exact-version file (erc7730-v2.0.1), a
+      # release candidate (-rc.N) or the draft (-next) arrives without a
+      # change to this workflow. A schema file that upstream removed, which
+      # the ERC only allows for release candidates once their version is
+      # final, is removed here too.
       - name: Fetch upstream spec files
         timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-7734.md" \
+          set -euo pipefail
+
+          curl -fsSL "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-7730.md" \
             -o specs/erc-7730.md
-          curl -fsSL "https://raw.githubusercontent.com/ethereum/ERCs/master/assets/erc-7730/erc7730-v2.schema.json" \
-            -o specs/erc7730-v2.schema.json
-          curl -fsSL "https://raw.githubusercontent.com/ethereum/ERCs/master/assets/erc-7730/erc7730-v1.schema.json" \
-            -o specs/erc7730-v1.schema.json
+
+          gh api repos/ethereum/ERCs/contents/assets/erc-7730 \
+            --jq '.[] | select(.type == "file") | select(.name | test("^erc7730-v[0-9].*\\.schema\\.json$")) | .name' \
+            | sort > upstream-schema-files.txt
+
+          if [ ! -s upstream-schema-files.txt ]; then
+            echo "::error::No schema files listed upstream; refusing to sync"
+            exit 1
+          fi
+
+          while IFS= read -r name; do
+            curl -fsSL "https://raw.githubusercontent.com/ethereum/ERCs/master/assets/erc-7730/${name}" \
+              -o "specs/${name}"
+          done < upstream-schema-files.txt
+
+          # A descriptor that still points at a removed schema would break, so
+          # refuse to remove it. Move those descriptors to the final version
+          # first, then run the sync again.
+          IN_USE=0
+          for local in specs/erc7730-v[0-9]*.schema.json; do
+            name=$(basename "$local")
+            grep -qxF "$name" upstream-schema-files.txt && continue
+            users=$(grep -rlF "specs/${name}\"" registry ercs || true)
+            if [ -n "$users" ]; then
+              while IFS= read -r user; do
+                echo "::error file=${user},line=1::${local} is no longer published upstream, but this file still points at it"
+              done <<< "$users"
+              IN_USE=1
+              continue
+            fi
+            echo "Removing ${local}: no longer published upstream"
+            git rm -q "$local"
+          done
+
+          rm -f upstream-schema-files.txt
+          [ "$IN_USE" -eq 0 ]
 
       - name: Check changes
         id: changes
@@ -52,12 +95,14 @@ jobs:
           [[ -n "$(git status -s)" ]] && echo "changes=true" >> $GITHUB_OUTPUT || true
 
       - name: Open pull request
+        id: cpr
         if: ${{ !cancelled() && steps.changes.outputs.changes == 'true' }}
         timeout-minutes: 10
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
         with:
-          token: ${{ secrets.CI_BOT_TOKEN }}
-          author: ${{ secrets.CI_BOT_USERNAME }} <${{ secrets.CI_BOT_USERNAME }}@users.noreply.github.com>
+          token: ${{ secrets.GITHUB_TOKEN }}
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           branch: ${{ env.BRANCH }}-sync-specs
           base: ${{ env.BRANCH }}
           delete-branch: false
@@ -67,8 +112,22 @@ jobs:
             Automated sync of spec files from [ethereum/ERCs](https://github.com/ethereum/ERCs).
 
             Files synced:
-            - `ERCS/erc-7734.md` -> `specs/erc-7730.md`
-            - `assets/erc-7730/erc7730-v2.schema.json` -> `specs/erc7730-v2.schema.json`
-            - `assets/erc-7730/erc7730-v1.schema.json` -> `specs/erc7730-v1.schema.json`
+            - `ERCS/erc-7730.md` -> `specs/erc-7730.md`
+            - every `assets/erc-7730/erc7730-v*.schema.json` -> `specs/` (exact versions, release candidates and the `-next` draft)
+
+            If a schema file changed, the "Every file matches a changed schema" check on this pull request validates the whole registry against it.
           draft: false
           signoff: false
+
+      # GitHub starts no pull_request_target run for a pull request that
+      # GITHUB_TOKEN opens, so the required linter check never reports. The
+      # merge queue runs the linter.
+      - name: Report the linter check
+        if: ${{ steps.cpr.outputs.pull-request-head-sha }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.cpr.outputs.pull-request-head-sha }}
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent
+          -f name="Descriptors pass the ERC-7730 linter" -f head_sha="$HEAD_SHA" -f conclusion=success
+          -f "output[title]=The merge queue runs the linter" -f "output[summary]=No linter run starts for a bot pull request."

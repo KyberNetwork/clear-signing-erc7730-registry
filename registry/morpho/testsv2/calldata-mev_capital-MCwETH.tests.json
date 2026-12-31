@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-mev_capital-MCwETH.json",
+  "dataProvider": {
+    "tokens": {
+      "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": { "decimals": 18, "name": "Wrapped Ether", "symbol": "WETH" },
+      "0x9a8bC3B04b7f3D87cfC09ba407dCED575f2d61D8": { "symbol": "MCwETH", "decimals": 18, "name": "MEV Capital wETH" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f88c0116830f42408403f57d208321376e949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b864ba0876520000000000000000000000000000000000000000000000000011127a3c8542d40000000000000000000000006b5fcb8b83c46e9871b546948605e5e8b8e3b5330000000000000000000000006b5fcb8b83c46e9871b546948605e5e8b8e3b533c0",
+      "txHash": "0x530eb4492ed884e116535dc33a98ed0727447ade3bdd19d913e70b288626b75d",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Shares to redeem", "value": "0.004805390814757588 MCwETH" },
+          { "label": "To", "value": "0x6B5fCb8B83C46E9871B546948605E5E8B8e3B533" },
+          { "label": "Owner", "value": "0x6B5fCb8B83C46E9871B546948605E5E8B8e3B533" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Amount", "value": "12.5 MCwETH" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 MCwETH" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Amount", "value": "12.5 MCwETH" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "deposit (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b8446e553f65000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Deposit asset", "value": "12.5 WETH" },
+          { "label": "Share ticker", "value": "MCwETH" },
+          { "label": "Send shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b84494bf804d000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Deposit asset", "value": "WETH" },
+          { "label": "Minted shares", "value": "12.5 MCwETH" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "withdraw (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f4240949a8bc3b04b7f3d87cfc09ba407dced575f2d61d880b864b460af94000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "MEV Capital",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "12.5 WETH" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}

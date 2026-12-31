@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-block_analitica-bbUSDC.json",
+  "dataProvider": {
+    "tokens": {
+      "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": { "decimals": 6, "name": "USD Coin", "symbol": "USDC" },
+      "0x186514400e52270cef3D80e1c6F8d10A75d47344": { "symbol": "bbUSDC", "decimals": 18, "name": "Flagship USDC" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Deposit - chain 1",
+      "rawTx": "0x02f86d013084054e08408489173700830645ca94186514400e52270cef3d80e1c6f8d10a75d4734480b8446e553f65000000000000000000000000000000000000000000000000000000001149e2b80000000000000000000000004d4ece693d1d30d7e040f7325594f9e71786cb26c0",
+      "txHash": "0xbe1a29e83c5e5183ce1e5fd6c790151c81b5756fba1f7f3d8f117021ac3be836",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Deposit asset", "value": "290.05484 USDC" },
+          { "label": "Share ticker", "value": "bbUSDC" },
+          { "label": "Send shares to", "value": "0x4D4eCe693d1d30d7E040f7325594F9E71786cB26" }
+        ]
+      }
+    },
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f88d013184054e0840841e65fb80830644f394186514400e52270cef3d80e1c6f8d10a75d4734480b864ba08765200000000000000000000000000000000000000000000000ef8a99b2b30746e1e0000000000000000000000004d4ece693d1d30d7e040f7325594f9e71786cb260000000000000000000000004d4ece693d1d30d7e040f7325594f9e71786cb26c0",
+      "txHash": "0x022a4ef3056fc42e6337efcfd7536192a8090c6c4ec2e2dbb82f83b07dd8f35a",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Shares to redeem", "value": "276.172440234202787358 bbUSDC" },
+          { "label": "To", "value": "0x4D4eCe693d1d30d7E040f7325594F9E71786cB26" },
+          { "label": "Owner", "value": "0x4D4eCe693d1d30d7E040f7325594F9E71786cB26" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094186514400e52270cef3d80e1c6f8d10a75d4734480b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Amount", "value": "12.5 bbUSDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094186514400e52270cef3d80e1c6f8d10a75d4734480b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 bbUSDC" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094186514400e52270cef3d80e1c6f8d10a75d4734480b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Amount", "value": "12.5 bbUSDC" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094186514400e52270cef3d80e1c6f8d10a75d4734480b84494bf804d000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Deposit asset", "value": "USDC" },
+          { "label": "Minted shares", "value": "12.5 bbUSDC" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "withdraw (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094186514400e52270cef3d80e1c6f8d10a75d4734480b864b460af940000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "Block Analitica",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "12.5 USDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}

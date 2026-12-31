@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-PoolDynamic-MUSDC-sepolia.json",
+  "dataProvider": {
+    "tokens": {
+      "0xfd4f11a2aae86165050688c85ec9ed6210c427a9": { "symbol": "MUSDC", "decimals": 6, "name": "Mock USDC" },
+      "0xd1f0774ccff0ce4f36dea57b6a28ab7feb0a01b0": {
+        "symbol": "xFIGSOL",
+        "decimals": 6,
+        "name": "Figment Stablecoin Staking Yield MUSDC"
+      }
+    }
+  },
+  "tests": [
+    {
+      "description": "Deposit 10 MUSDC into the Sepolia PoolDynamic vault",
+      "rawTx": "0x02f87283aa36a78201138459682f0084acc5dfa08304e43d94d1f0774ccff0ce4f36dea57b6a28ab7feb0a01b080b8446e553f650000000000000000000000000000000000000000000000000000000000989680000000000000000000000000f54f2ddb122f52456e9344d0ac2f72c7deb048d3c0",
+      "txHash": "0xfe3ae76a50dfbdd6a051892ba35ff869228ac0bcbe747f9594e4b1b14bc5840a",
+      "expected": {
+        "intent": "Deposit into Stablecoin Vault",
+        "owner": "Figment",
+        "fields": [
+          { "label": "Amount to deposit", "value": "10 MUSDC" },
+          { "label": "Depositing wallet", "value": "0xF54F2Ddb122F52456E9344d0Ac2F72C7DeB048D3" }
+        ]
+      }
+    },
+    {
+      "description": "Request redemption of vault shares on Sepolia",
+      "rawTx": "0x02f85183aa36a78201148459682f0084aaad205c830802c894d1f0774ccff0ce4f36dea57b6a28ab7feb0a01b080a4aa2f892d000000000000000000000000000000000000000000000000000000000080472ac0",
+      "txHash": "0x378c1084e6f10dca37ecbad65406bcf14ad314b07e15dc71d0d7331160fcb909",
+      "expected": {
+        "intent": "Redeem from Stablecoin Vault",
+        "owner": "Figment",
+        "fields": [{ "label": "Shares to redeem", "value": "8.406826 xFIGSOL" }]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 11155111",
+      "rawTx": "0x02f86883aa36a7018080830f424094d1f0774ccff0ce4f36dea57b6a28ab7feb0a01b080b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa960450000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "Figment",
+        "fields": [
+          { "label": "Amount", "value": "12.5 xFIGSOL" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 11155111",
+      "rawTx": "0x02f86883aa36a7018080830f424094d1f0774ccff0ce4f36dea57b6a28ab7feb0a01b080b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa960450000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "Figment",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 xFIGSOL" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 11155111",
+      "rawTx": "0x02f88883aa36a7018080830f424094d1f0774ccff0ce4f36dea57b6a28ab7feb0a01b080b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b0000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "Figment",
+        "fields": [
+          { "label": "Amount", "value": "12.5 xFIGSOL" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}

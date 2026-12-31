@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-Vault-USDC-Aave-v3.json",
+  "dataProvider": {
+    "tokens": {
+      "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": { "decimals": 6, "name": "USD Coin", "symbol": "USDC" },
+      "0x640522135e5e4598CAE85b170D5A675a53770fa0": { "symbol": "kAaveUSDC", "decimals": 6, "name": "Kiln Aave v3 USDC Vault" }
+    }
+  },
+  "tests": [
+    {
+      "description": "Deposit - chain 1",
+      "rawTx": "0x02f86d011c84f582f3c084f582f3c0830ec94694640522135e5e4598cae85b170d5a675a53770fa080b8446e553f6500000000000000000000000000000000000000000000000000000000000f42400000000000000000000000004d98bae1f73284c093d610f0597411bfa114c48dc0",
+      "txHash": "0x46aa74fb3e11a5110147ae05ac8a8b3665fcd1490a75707416fd1b20deafc708",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Deposit asset", "value": "1 USDC" },
+          { "label": "Share ticker", "value": "kAaveUSDC" },
+          { "label": "Send shares to", "value": "0x4d98BaE1F73284c093d610F0597411Bfa114C48D" }
+        ]
+      }
+    },
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f889015f25840de1907f83062fbe94640522135e5e4598cae85b170d5a675a53770fa080b864ba08765200000000000000000000000000000000000000000000000000000000000f41e30000000000000000000000004d98bae1f73284c093d610f0597411bfa114c48d0000000000000000000000004d98bae1f73284c093d610f0597411bfa114c48dc0",
+      "txHash": "0x0bd9781fcda93ca9fc3b942a82588f35643968844180d62dae5caa88b120d2d5",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Shares to redeem", "value": "0.999907 kAaveUSDC" },
+          { "label": "To", "value": "0x4d98BaE1F73284c093d610F0597411Bfa114C48D" },
+          { "label": "Owner", "value": "0x4d98BaE1F73284c093d610F0597411Bfa114C48D" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094640522135e5e4598cae85b170d5a675a53770fa080b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa960450000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Amount", "value": "12.5 kAaveUSDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094640522135e5e4598cae85b170d5a675a53770fa080b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa960450000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 kAaveUSDC" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094640522135e5e4598cae85b170d5a675a53770fa080b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b0000000000000000000000000000000000000000000000000000000000bebc20c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Amount", "value": "12.5 kAaveUSDC" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094640522135e5e4598cae85b170d5a675a53770fa080b84494bf804d0000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Deposit asset", "value": "USDC" },
+          { "label": "Minted shares", "value": "12.5 kAaveUSDC" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "withdraw (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094640522135e5e4598cae85b170d5a675a53770fa080b864b460af940000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "Kiln",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "12.5 USDC" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}

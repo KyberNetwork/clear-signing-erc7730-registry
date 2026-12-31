@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../specs/erc7730-tests-v2.schema.json",
+  "descriptor": "../calldata-steakhouse_financial-csUSDL.json",
+  "dataProvider": {
+    "tokens": {
+      "0x7751E2F4b8ae93EF6B79d86419d42FE3295A4559": { "decimals": 6, "name": "Wrapped USDL", "symbol": "wUSDL" },
+      "0xbEEFC01767ed5086f35deCb6C00e6C12bc7476C1": { "symbol": "csUSDL", "decimals": 18, "name": "Coinshift USDL" }
+    },
+    "ensNames": { "0xc28De126e148361CaD06a235EB39651652360ba0": "devhaikya.eth" }
+  },
+  "tests": [
+    {
+      "description": "Redeem - chain 1",
+      "rawTx": "0x02f88e0182014783b71b0084068b6a408304563694beefc01767ed5086f35decb6c00e6c12bc7476c180b864ba087652000000000000000000000000000000000000000000000002376492eb6deff68c000000000000000000000000c28de126e148361cad06a235eb39651652360ba0000000000000000000000000c28de126e148361cad06a235eb39651652360ba0c0",
+      "txHash": "0x38ecf69ebb1a2d0d615bb47a97e6ac8db02814c32e95ed82f119f5c7516a3f13",
+      "expected": {
+        "intent": "Redeem",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Shares to redeem", "value": "40.884964857035617932 csUSDL" },
+          { "label": "To", "value": "devhaikya.eth" },
+          { "label": "Owner", "value": "devhaikya.eth" }
+        ]
+      }
+    },
+    {
+      "description": "transfer (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b844a9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Amount", "value": "12.5 csUSDL" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "approve (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b844095ea7b3000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Approve",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Spender", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Amount", "value": "12.5 csUSDL" }
+        ]
+      }
+    },
+    {
+      "description": "transferFrom (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b86423b872dd000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9b000000000000000000000000000000000000000000000000ad78ebc5ac620000c0",
+      "expected": {
+        "intent": "Send from another account",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Amount", "value": "12.5 csUSDL" },
+          { "label": "From", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "To", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    },
+    {
+      "description": "deposit (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b8446e553f650000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Deposit",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Deposit asset", "value": "12.5 wUSDL" },
+          { "label": "Share ticker", "value": "csUSDL" },
+          { "label": "Send shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "mint (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f86501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b84494bf804d000000000000000000000000000000000000000000000000ad78ebc5ac620000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045c0",
+      "expected": {
+        "intent": "Mint",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Deposit asset", "value": "wUSDL" },
+          { "label": "Minted shares", "value": "12.5 csUSDL" },
+          { "label": "Mint shares to", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" }
+        ]
+      }
+    },
+    {
+      "description": "withdraw (encoded; synthetic) - chain 1",
+      "rawTx": "0x02f88501018080830f424094beefc01767ed5086f35decb6c00e6c12bc7476c180b864b460af940000000000000000000000000000000000000000000000000000000000bebc20000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045000000000000000000000000ab5801a7d398351b8be11c439e05c5b3259aec9bc0",
+      "expected": {
+        "intent": "Withdraw",
+        "owner": "Steakhouse Financial",
+        "fields": [
+          { "label": "Withdraw exactly", "value": "12.5 wUSDL" },
+          { "label": "To", "value": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+          { "label": "Owner", "value": "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B" }
+        ]
+      }
+    }
+  ]
+}
