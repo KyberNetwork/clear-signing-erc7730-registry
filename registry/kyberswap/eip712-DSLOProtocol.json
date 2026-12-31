@@ -54,7 +54,11 @@
             "path": "receiver",
             "label": "Beneficiary",
             "format": "addressName",
-            "params": { "types": ["eoa", "wallet", "contract"], "sources": ["local", "ens"] },
+            "params": {
+              "types": ["eoa", "wallet", "contract"],
+              "sources": ["local", "ens"],
+              "senderAddress": ["0x0000000000000000000000000000000000000000"]
+            },
             "visible": "always"
           },
           { "path": "maker", "label": "From", "format": "raw", "visible": "never" },
