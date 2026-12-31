@@ -37,6 +37,13 @@
         "interpolatedIntent": "Sell {makingAmount} for {takingAmount} to recipient {receiver}",
         "fields": [
           {
+            "path": "maker",
+            "label": "From",
+            "format": "addressName",
+            "params": { "types": ["eoa", "wallet", "contract"], "sources": ["local", "ens"] },
+            "visible": "always"
+          },
+          {
             "path": "makingAmount",
             "label": "Sell",
             "format": "tokenAmount",
@@ -61,7 +68,6 @@
             },
             "visible": "always"
           },
-          { "path": "maker", "label": "From", "format": "raw", "visible": "never" },
           { "path": "salt", "label": "Salt", "visible": "never" },
           { "path": "allowedSender", "label": "Allowed Sender", "visible": "never" },
           { "path": "feeConfig", "label": "Fee Config", "visible": "never" },

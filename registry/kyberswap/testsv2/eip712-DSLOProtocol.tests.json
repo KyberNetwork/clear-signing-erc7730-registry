@@ -66,6 +66,7 @@
         "interpolatedIntent": "Sell 1 AZTEC for 0.5 USDT to recipient 0xC366c2cED030a8eD4710E8F6266464cf62e919A7",
         "owner": "KyberSwap",
         "fields": [
+          { "label": "From", "value": "0xC366c2cED030a8eD4710E8F6266464cf62e919A7" },
           { "label": "Sell", "value": "1 AZTEC" },
           { "label": "Buy", "value": "0.5 USDT" },
           { "label": "Beneficiary", "value": "0xC366c2cED030a8eD4710E8F6266464cf62e919A7" }
@@ -130,6 +131,7 @@
         "interpolatedIntent": "Sell 1 AZTEC for 0.5 USDT to recipient Sender",
         "owner": "KyberSwap",
         "fields": [
+          { "label": "From", "value": "0xC366c2cED030a8eD4710E8F6266464cf62e919A7" },
           { "label": "Sell", "value": "1 AZTEC" },
           { "label": "Buy", "value": "0.5 USDT" },
           { "label": "Beneficiary", "value": "Sender" }
