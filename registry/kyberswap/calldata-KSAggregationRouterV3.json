@@ -25,7 +25,8 @@
         { "chainId": 252, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
         { "chainId": 4663, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
         { "chainId": 5042, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
-        { "chainId": 99901, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" }
+        { "chainId": 99901, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" },
+        { "chainId": 57073, "address": "0x6868D319c8c9A78F7d39DC3602C5c917315132D7" }
       ]
     }
   },
@@ -40,6 +41,7 @@
       "swap((address[] inputTokens, uint256[] inputAmounts, (bytes permitData, address[] feeRecipients, uint256[] fees, address[] targets, uint256[] amounts)[] inputData, address[] outputTokens, (uint256 minAmount, address[] feeRecipients, uint256[] fees)[] outputData, bytes permit2Data, address executor, bytes executorData, address recipient, uint256 deadline, bytes clientData) params)": {
         "$id": "swap",
         "intent": "Swap",
+        "interpolatedIntent": "Swap {params.inputAmounts.[]} for at least {params.outputData.[].minAmount} to recipient {params.recipient}, with {@.value} attached",
         "fields": [
           {
             "path": "params.inputAmounts.[]",
