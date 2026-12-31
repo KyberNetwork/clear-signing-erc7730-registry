@@ -34,6 +34,7 @@
     "formats": {
       "Order(uint256 salt,address makerAsset,address takerAsset,address maker,address receiver,address allowedSender,uint256 makingAmount,uint256 takingAmount,uint256 feeConfig,bytes makerAssetData,bytes takerAssetData,bytes getMakerAmount,bytes getTakerAmount,bytes predicate,bytes interaction)": {
         "intent": "Sign Limit Order",
+        "interpolatedIntent": "Sell {makingAmount} for {takingAmount} to recipient {receiver}",
         "fields": [
           {
             "path": "makingAmount",

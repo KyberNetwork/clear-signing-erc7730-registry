@@ -1,6 +1,6 @@
 {
   "$schema": "../../../specs/erc7730-tests-v2.schema.json",
-  "descriptor": "../eip712-KyberSwap-limit-order.json",
+  "descriptor": "../eip712-DSLOProtocol.json",
   "dataProvider": {
     "tokens": {
       "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2": { "symbol": "AZTEC", "decimals": 18, "name": "Aztec" },
@@ -9,7 +9,7 @@
   },
   "tests": [
     {
-      "description": "KyberSwap limit order - sell 1 AZTEC for 0.5 USDT",
+      "description": "KyberSwap: DSLOProtocol: sell 1 AZTEC for 0.5 USDT",
       "data": {
         "types": {
           "EIP712Domain": [
@@ -63,6 +63,7 @@
       },
       "expected": {
         "intent": "Sign Limit Order",
+        "interpolatedIntent": "Sell 1 AZTEC for 0.5 USDT to recipient 0xC366c2cED030a8eD4710E8F6266464cf62e919A7",
         "owner": "KyberSwap",
         "fields": [
           { "label": "Sell", "value": "1 AZTEC" },
